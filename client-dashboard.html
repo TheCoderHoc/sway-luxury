@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Dashboard | Sway Luxury</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <script
+    defer
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_test_cmVsYXRlZC1sYW1iLTkxLmNsZXJrLmFjY291bnRzLmRldiQ"
+    src="https://related-lamb-91.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
+    type="text/javascript"
+  ></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
+  <style>
+
+    /* DASHBOARD LAYOUT */
+
+    .dashboard-shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+
+
+    /* 
+       SIDEBAR
+        */
+
+    .sidebar {
+      background: var(--navy);
+      padding: 40px 28px;
+      position: sticky;
+      top: 80px;
+      height: calc(100vh - 80px);
+      overflow-y: auto;
+    }
+
+    .sidebar-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(139, 26, 26, 0.5);
+      flex-shrink: 0;
+    }
+
+    .sidebar-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .sidebar-tier {
+      font-size: 0.72rem;
+      letter-spacing: 0.4em;
+      color: #c0392b;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-top: 4px;
+    }
+
+    .sidebar-title {
+      font-size: 0.78rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .side-link {
+      display: block;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-weight: 300;
+      transition: all 0.3s;
+      border-left: 2px solid transparent;
+      margin-bottom: 2px;
+    }
+
+    .side-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .side-link.active {
+      color: #fff;
+      border-left-color: #8b1a1a;
+      background: rgba(139, 26, 26, 0.12);
+    }
+
+    .sidebar-logout {
+      display: block;
+      margin-top: 40px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.35);
+      text-decoration: none;
+      font-weight: 300;
+      transition: color 0.3s;
+    }
+
+    .sidebar-logout:hover {
+      color: #c0392b;
+    }
+
+
+    /* 
+       MAIN CONTENT
+        */
+
+    .dashboard-main {
+      padding: 50px;
+      background: var(--cream);
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 50px;
+    }
+
+    .dash-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.05;
+    }
+
+    .dash-title em {
+      font-style: italic;
+      color: #8b1a1a;
+    }
+
+
+    /* 
+       METRICS
+        */
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      margin-bottom: 50px;
+    }
+
+    .metric {
+      background: #fff;
+      padding: 36px 28px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .metric:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(13, 27, 42, 0.08);
+    }
+
+    .metric strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metric span {
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #6a6a6a;
+      font-weight: 300;
+    }
+
+
+    /* 
+       ORDERS TABLE
+        */
+
+    .table-block {
+      background: #fff;
+      padding: 36px;
+      margin-bottom: 40px;
+    }
+
+    .table-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 300;
+      color: var(--navy);
+      font-style: italic;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--gray-pale);
+    }
+
+    .order-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--gray-pale);
+    }
+
+    .order-row:last-child {
+      border-bottom: none;
+    }
+
+    .order-img {
+      width: 48px;
+      height: 56px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--gray-pale);
+    }
+
+    .order-row span {
+      font-size: 0.95rem;
+      color: #6a6a6a;
+      font-weight: 300;
+      flex: 1;
+    }
+
+    .order-row span:first-of-type {
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      color: var(--navy);
+      font-weight: 400;
+      flex: 0 0 110px;
+    }
+
+    .status {
+      font-size: 0.78rem !important;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border: 1px solid var(--gray-pale);
+      flex: 0 0 auto !important;
+    }
+
+    .status-transit {
+      color: #e67e22;
+      border-color: rgba(230, 126, 34, 0.3);
+    }
+
+    .status-fitting {
+      color: #8b1a1a;
+      border-color: rgba(139, 26, 26, 0.3);
+    }
+
+    .status-delivered {
+      color: #2ecc71;
+      border-color: rgba(46, 204, 113, 0.3);
+    }
+
+
+    /* 
+       INFO PANELS
+        */
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    .info-panel {
+      background: #fff;
+      padding: 40px 36px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .info-panel:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(13, 27, 42, 0.06);
+    }
+
+    .info-panel.dark {
+      background: var(--navy);
+    }
+
+    .info-panel-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #c0392b;
+      font-weight: 300;
+      margin-bottom: 14px;
+    }
+
+    .info-panel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--navy);
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    .info-panel.dark .info-panel-title {
+      color: #fff;
+    }
+
+    .info-panel p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #6a6a6a;
+      font-weight: 300;
+    }
+
+    .info-panel.dark p {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+
+    /* 
+       QUICK ACTIONS
+        */
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      margin-top: 40px;
+    }
+
+    .quick-action {
+      background: #fff;
+      padding: 32px 28px;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .quick-action:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(13, 27, 42, 0.06);
+    }
+
+    .quick-action-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .quick-action-text {
+      font-size: 0.95rem;
+      color: var(--navy);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+    }
+
+    .quick-action-sub {
+      font-size: 0.82rem;
+      color: #6a6a6a;
+      font-weight: 300;
+      margin-top: 4px;
+    }
+
+
+    /* 
+       RESPONSIVE
+        */
+
+    @media (max-width: 1024px) {
+      .metric-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .quick-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-shell {
+        grid-template-columns: 1fr;
+        padding-top: 72px;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+        padding: 30px 24px;
+      }
+
+      .dashboard-main {
+        padding: 30px 24px;
+      }
+
+      .dash-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .dashboard-main {
+        padding: 26px 18px 40px;
+      }
+
+      .sidebar {
+        padding: 24px 18px;
+      }
+
+      .sidebar-profile {
+        margin-bottom: 22px;
+        padding-bottom: 20px;
+      }
+
+      .sidebar-title {
+        margin-bottom: 12px;
+      }
+
+      .side-link {
+        display: inline-flex;
+        margin: 0 6px 8px 0;
+        padding: 10px 12px;
+        border-left: 0;
+        border-bottom: 1px solid transparent;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+      }
+
+      .side-link.active {
+        border-bottom-color: #8b1a1a;
+      }
+
+      .sidebar-logout {
+        margin-top: 14px;
+        padding: 12px 0 0;
+      }
+
+      .dash-header {
+        margin-bottom: 32px;
+      }
+
+      .dash-header .btn-primary {
+        width: 100%;
+        text-align: center;
+      }
+
+      .metric-grid {
+        grid-template-columns: 1fr;
+        margin-bottom: 28px;
+      }
+
+      .metric,
+      .info-panel,
+      .quick-action {
+        padding: 26px 22px;
+      }
+
+      .table-block {
+        padding: 24px 18px;
+      }
+
+      .order-row {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 8px 14px;
+        align-items: start;
+        padding: 18px 0;
+      }
+
+      .order-img {
+        grid-row: span 4;
+      }
+
+      .order-row span,
+      .order-row span:first-of-type,
+      .status {
+        flex: none !important;
+      }
+
+      .order-row span:first-of-type {
+        letter-spacing: 0.12em;
+      }
+
+      .status {
+        justify-self: start;
+        width: auto;
+        max-width: 100%;
+        letter-spacing: 0.14em;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .dashboard-shell {
+        padding-top: 66px;
+      }
+
+      .dash-title {
+        font-size: 2.25rem;
+      }
+
+      .metric strong {
+        font-size: 2.2rem;
+      }
+
+      .table-title {
+        margin-bottom: 16px;
+      }
+
+      .quick-action {
+        align-items: flex-start;
+      }
+    }
+
+  </style>
+</head>
+<body style="visibility:hidden">
+  <script>
+    async function waitForDashboardUser(timeoutMs) {
+      var deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        if (window.Clerk && window.Clerk.user) return window.Clerk.user;
+        await new Promise(function (resolve) { setTimeout(resolve, 150); });
+      }
+      return window.Clerk && window.Clerk.user ? window.Clerk.user : null;
+    }
+
+    window.addEventListener('load', async function () {
+      if (!window.Clerk) { window.location.replace('index.html?signin=1'); return; }
+      await window.Clerk.load();
+      var user = await waitForDashboardUser(5000);
+      if (!user) { window.location.replace('index.html?signin=1'); return; }
+      if (user.publicMetadata && user.publicMetadata.role === 'admin') {
+        window.location.replace('admin-dashboard.html'); return;
+      }
+      document.body.style.visibility = '';
+      /* populate sidebar */
+      var nameEl = document.getElementById('sidebarName');
+      var initEl = document.getElementById('sidebarInitials');
+      if (nameEl) nameEl.textContent = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.emailAddresses[0].emailAddress;
+      if (initEl) {
+        var f = (user.firstName || '')[0] || '', l = (user.lastName || '')[0] || '';
+        initEl.textContent = (f + l).toUpperCase() || (user.emailAddresses[0].emailAddress[0] || 'U').toUpperCase();
+      }
+    });
+  </script>
+
+  <!--
+       NAVIGATION
+        -->
+
+  <nav id="mainNav" style="background: rgba(13,27,42,0.97); backdrop-filter: blur(12px);">
+    <a href="index.html" class="logo">
+      <span class="logo-sway">Sway</span>
+      <span class="logo-luxury">Luxury</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+
+    <div style="display:flex; align-items:center; gap:16px;">
+      <div class="nav-icons">
+        <a id="navAccountBtn" class="nav-icon-btn" data-tip="My Account" href="client-dashboard.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+        <a href="wishlist.html" class="nav-icon-btn" data-tip="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          <span class="icon-badge" id="wishlistBadge">0</span>
+        </a>
+        <a href="cart.html" class="nav-icon-btn" data-tip="Cart">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+          <span class="icon-badge" id="cartBadge">0</span>
+        </a>
+      </div>
+      <a href="index.html" class="nav-cta">Shop Now</a>
+    </div>
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <ul class="mobile-nav-list">
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-actions">
+      <a href="shop.html" class="mobile-nav-cta">Shop Now</a>
+      <div class="mobile-nav-icons">
+        <a id="mobileAccountBtn" href="client-dashboard.html" class="mobile-nav-icon-link" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+        <a href="wishlist.html" class="mobile-nav-icon-link" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+        <a href="cart.html" class="mobile-nav-icon-link" aria-label="Cart"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+
+  <!--
+       DASHBOARD
+        -->
+
+  <main class="dashboard-shell">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div style="width:52px;height:52px;border-radius:50%;background:#8b1a1a;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid rgba(139,26,26,0.5);">
+          <span id="sidebarInitials" style="font-size:1.1rem;font-weight:400;color:#fff;letter-spacing:0.05em;"></span>
+        </div>
+        <div>
+          <div class="sidebar-name" id="sidebarName"></div>
+          <div class="sidebar-tier">Inner Circle</div>
+        </div>
+      </div>
+
+      <div class="sidebar-title">Client Suite</div>
+
+      <a class="side-link active" href="#">Overview</a>
+      <a class="side-link" href="#">Orders</a>
+      <a class="side-link" href="#">Measurements</a>
+      <a class="side-link" href="#">Appointments</a>
+      <a class="side-link" href="wishlist.html">Wishlist</a>
+      <a class="side-link" href="contact.html">Support</a>
+
+      <a class="sidebar-logout" href="#" onclick="handleSignOut()">← Sign Out</a>
+    </aside>
+
+
+    <!-- ── Main Content ── -->
+    <section class="dashboard-main">
+
+      <!-- Header -->
+      <div class="dash-header reveal">
+        <div>
+          <div class="section-label">Welcome Back</div>
+          <h1 class="dash-title">Your Sway<br><em>Portfolio</em></h1>
+        </div>
+        <a href="services.html" class="btn-primary" style="text-decoration:none;">Book Styling</a>
+      </div>
+
+      <!-- Metrics -->
+      <div class="metric-grid">
+        <div class="metric reveal">
+          <strong>3</strong>
+          <span>Active Orders</span>
+        </div>
+        <div class="metric reveal">
+          <strong>1</strong>
+          <span>Fitting Pending</span>
+        </div>
+        <div class="metric reveal">
+          <strong id="dashWishlistCount">0</strong>
+          <span>Wishlist Items</span>
+        </div>
+        <div class="metric reveal">
+          <strong>Gold</strong>
+          <span>Concierge Tier</span>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="table-block reveal">
+        <h2 class="table-title">Recent Orders</h2>
+
+        <div class="order-row">
+          <img class="order-img" src="https://images.pexels.com/photos/25907202/pexels-photo-25907202.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=80&h=80" alt="" />
+          <span>SW-26018</span>
+          <span>Golden Sunset Gown</span>
+          <span>$3,200</span>
+          <span class="status status-transit">In Transit</span>
+        </div>
+
+        <div class="order-row">
+          <img class="order-img" src="https://images.pexels.com/photos/32694817/pexels-photo-32694817.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=80&h=80" alt="" />
+          <span>SW-26011</span>
+          <span>Royal Blue Suit</span>
+          <span>$3,800</span>
+          <span class="status status-fitting">Fitting</span>
+        </div>
+
+        <div class="order-row">
+          <img class="order-img" src="https://images.pexels.com/photos/8502484/pexels-photo-8502484.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=80&h=80" alt="" />
+          <span>SW-25994</span>
+          <span>Artisan Leather Tote</span>
+          <span>$950</span>
+          <span class="status status-delivered">Delivered</span>
+        </div>
+      </div>
+
+      <!-- Info Panels -->
+      <div class="grid-2">
+        <article class="info-panel reveal">
+          <div class="info-panel-label">Next Appointment</div>
+          <h3 class="info-panel-title">Private Showroom</h3>
+          <p>May 12, 2026 at 4:00 PM — Lagos HQ. Your stylist will prepare eveningwear, outerwear, and accessories for review.</p>
+        </article>
+
+        <article class="info-panel dark reveal">
+          <div class="info-panel-label">Fit Profile</div>
+          <h3 class="info-panel-title">Measurements Saved</h3>
+          <p>Last updated for the SS 2026 collection. Please review before confirming any new bespoke commissions.</p>
+        </article>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <a href="index.html" class="quick-action reveal">
+          <span class="quick-action-icon">🛍️</span>
+          <div>
+            <div class="quick-action-text">Browse Collection</div>
+            <div class="quick-action-sub">View all 80+ products</div>
+          </div>
+        </a>
+
+        <a href="services.html" class="quick-action reveal">
+          <span class="quick-action-icon">✂️</span>
+          <div>
+            <div class="quick-action-text">Bespoke Order</div>
+            <div class="quick-action-sub">Start a custom commission</div>
+          </div>
+        </a>
+
+        <a href="contact.html" class="quick-action reveal">
+          <span class="quick-action-icon">💬</span>
+          <div>
+            <div class="quick-action-text">Contact Concierge</div>
+            <div class="quick-action-sub">24-hour response time</div>
+          </div>
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+
+  <!-- 
+       SCRIPTS
+        -->
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    // ── Init ──
+    initNavScroll();
+    initRevealAnimations();
+    updateNavCounters();
+
+    // Update wishlist count on dashboard
+    var wishlist = JSON.parse(localStorage.getItem('swayWishlist') || '[]');
+    var dashCount = document.getElementById('dashWishlistCount');
+    if (dashCount) {
+      dashCount.textContent = wishlist.length;
+    }
+  </script>
+
+  <script>
+    (function(){
+      var btn=document.getElementById('hamburgerBtn');
+      var overlay=document.getElementById('mobileNavOverlay');
+      if(!btn||!overlay)return;
+      btn.addEventListener('click',function(){
+        var open=overlay.classList.toggle('open');
+        btn.classList.toggle('open',open);
+        document.body.classList.toggle('nav-open',open);
+      });
+      overlay.querySelectorAll('.mobile-nav-list a').forEach(function(a){
+        a.addEventListener('click',function(){
+          overlay.classList.remove('open');
+          btn.classList.remove('open');
+          document.body.classList.remove('nav-open');
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

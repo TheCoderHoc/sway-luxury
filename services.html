@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Sway Luxury</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script
+    defer
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_test_cmVsYXRlZC1sYW1iLTkxLmNsZXJrLmFjY291bnRzLmRldiQ"
+    src="https://related-lamb-91.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
+    type="text/javascript"
+  ></script>
+
+  <style>
+
+    /* 
+       SERVICES — Hero
+        */
+
+    .services-hero {
+      position: relative;
+      min-height: 58vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 50px 70px;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(13, 27, 42, 0.7), rgba(13, 27, 42, 0.85)),
+        url('https://images.pexels.com/photos/3342364/pexels-photo-3342364.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=1800') center / cover no-repeat;
+    }
+
+    .services-hero .grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .services-hero .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      padding-top: 120px;
+    }
+
+
+    /* 
+       SERVICES — Intro Row
+        */
+
+    .intro-section {
+      padding: 100px 50px;
+      background: var(--white);
+    }
+
+    .intro-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .body-copy p {
+      font-size: 1.1rem;
+      line-height: 2.1;
+      color: #6a6a6a;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+
+    /* 
+       SERVICES — Panels (01, 02, 03)
+        */
+
+    .panels-section {
+      padding: 100px 50px;
+      background: var(--gray-pale);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--white);
+      padding: 48px 40px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .panel:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(13, 27, 42, 0.08);
+    }
+
+    .panel-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--gray-pale);
+      margin-bottom: 20px;
+      line-height: 1;
+    }
+
+    .panel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 300;
+      color: var(--navy);
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .panel p {
+      font-size: 1.05rem;
+      line-height: 2;
+      color: #6a6a6a;
+      font-weight: 300;
+    }
+
+
+    /* 
+       SERVICES — Product Grid
+        */
+
+    .products-section {
+      padding: 100px 50px;
+      background: var(--cream);
+    }
+
+    .product-grid-services {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      margin-top: 50px;
+      /* max-width: 1200px; */
+    }
+
+    .svc-product-card {
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .svc-product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(13, 27, 42, 0.1);
+    }
+
+    .svc-product-art {
+      height: 320px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .svc-product-art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13, 27, 42, 0.6) 0%, transparent 50%);
+    }
+
+    .svc-product-body {
+      padding: 24px 22px 28px;
+    }
+
+    .svc-product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .svc-product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--navy);
+      font-style: italic;
+      line-height: 1.25;
+    }
+
+    .svc-price {
+      font-size: 1.1rem;
+      color: #8b1a1a;
+      font-weight: 400;
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+
+    .svc-product-body p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #6a6a6a;
+      font-weight: 300;
+    }
+
+
+    /* 
+       SERVICES — Responsive
+        */
+
+    @media (max-width: 1100px) {
+      .product-grid-services {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .services-hero {
+        padding: 0 24px 50px;
+        min-height: 48vh;
+      }
+
+      .intro-section,
+      .panels-section,
+      .products-section {
+        padding: 70px 24px;
+      }
+
+      .intro-row {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid-services {
+        grid-template-columns: 1fr;
+      }
+
+      .svc-product-meta {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .svc-price {
+        margin-left: 0;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- 
+       NAVIGATION
+        -->
+
+  <nav id="mainNav">
+    <a href="index.html" class="logo">
+      <span class="logo-sway">Sway</span>
+      <span class="logo-luxury">Luxury</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+
+    <div style="display:flex; align-items:center; gap:16px;">
+      <div class="nav-icons">
+        <a id="navAccountBtn" class="nav-icon-btn" data-tip="Sign In" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+        <a href="wishlist.html" class="nav-icon-btn" data-tip="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          <span class="icon-badge" id="wishlistBadge">0</span>
+        </a>
+        <a href="cart.html" class="nav-icon-btn" data-tip="Cart">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+          <span class="icon-badge" id="cartBadge">0</span>
+        </a>
+      </div>
+      <a href="shop.html" class="nav-cta">Shop Now</a>
+    </div>
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <ul class="mobile-nav-list">
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-actions">
+      <a href="shop.html" class="mobile-nav-cta">Shop Now</a>
+      <div class="mobile-nav-icons">
+        <a id="mobileAccountBtn" href="#" class="mobile-nav-icon-link" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+        <a href="wishlist.html" class="mobile-nav-icon-link" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+        <a href="cart.html" class="mobile-nav-icon-link" aria-label="Cart"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 
+       HERO
+        -->
+
+  <header class="services-hero">
+    <div class="grain"></div>
+    <div class="hero-inner reveal">
+      <div class="eyebrow">Private Studio</div>
+      <h1 class="page-title">Services for<br><em>the distinguished</em></h1>
+      <p class="page-sub">A considered shopping experience anchored in styling, alterations, bespoke commissions, and hand-delivered fulfillment.</p>
+    </div>
+  </header>
+
+
+  <!-- 
+       INTRO
+        -->
+
+  <section class="intro-section">
+    <div class="intro-row">
+      <div class="reveal">
+        <div class="section-label">Concierge</div>
+        <h2 class="section-title">Designed around<br><em>you</em></h2>
+      </div>
+      <div class="body-copy reveal">
+        <p>Sway Luxury pairs online shopping with studio-level service. Clients can order seasonal collections directly, reserve showroom appointments, request fit reviews, or begin a bespoke commission with the same design language carried across every touchpoint.</p>
+        <p>Every service is structured to protect quality: clear timelines, confirmed measurements, documented approvals, and careful delivery.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 
+       SERVICE PANELS
+        -->
+
+  <section class="panels-section">
+    <div class="grid-3">
+
+      <article class="panel reveal">
+        <div class="panel-label">01</div>
+        <h3 class="panel-title">Private Styling</h3>
+        <p>Wardrobe edits, occasion dressing, collection previews, and complete looks curated by a Sway stylist.</p>
+      </article>
+
+      <article class="panel reveal">
+        <div class="panel-label">02</div>
+        <h3 class="panel-title">Bespoke Orders</h3>
+        <p>Commissioned silhouettes, fabric selection, fitting notes, and staged approvals managed by our studio.</p>
+      </article>
+
+      <article class="panel reveal">
+        <div class="panel-label">03</div>
+        <h3 class="panel-title">Alterations</h3>
+        <p>Precise refinement for Sway pieces, including hem, sleeve, waist, shoulder, and drape adjustments.</p>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- 
+       FEATURED PRODUCTS
+        -->
+
+  <section class="products-section">
+    <div class="section-label reveal">Featured Collection</div>
+    <h2 class="section-title reveal">Seasonal <em>Selection</em></h2>
+
+    <div class="product-grid-services">
+
+      <article class="svc-product-card reveal">
+        <div class="svc-product-art" style="background-image: linear-gradient(to top, rgba(13,27,42,0.72) 0%, transparent 55%), url('https://images.pexels.com/photos/25907202/pexels-photo-25907202.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500');"></div>
+        <div class="svc-product-body">
+          <div class="svc-product-meta">
+            <h3 class="svc-product-name">Golden Sunset Gown</h3>
+            <span class="svc-price">$3,200</span>
+          </div>
+          <p>Flowing floor-length gown in rich golden fabric with hand-stitched beadwork.</p>
+        </div>
+      </article>
+
+      <article class="svc-product-card reveal">
+        <div class="svc-product-art" style="background-image: linear-gradient(to top, rgba(13,27,42,0.72) 0%, transparent 55%), url('https://images.pexels.com/photos/32694817/pexels-photo-32694817.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500');"></div>
+        <div class="svc-product-body">
+          <div class="svc-product-meta">
+            <h3 class="svc-product-name">Royal Blue Suit</h3>
+            <span class="svc-price">$3,800</span>
+          </div>
+          <p>Tailored suit in royal blue. Perfect for galas, weddings, and special occasions.</p>
+        </div>
+      </article>
+
+      <article class="svc-product-card reveal">
+        <div class="svc-product-art" style="background-image: linear-gradient(to top, rgba(13,27,42,0.72) 0%, transparent 55%), url('https://images.pexels.com/photos/8502484/pexels-photo-8502484.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500');"></div>
+        <div class="svc-product-body">
+          <div class="svc-product-meta">
+            <h3 class="svc-product-name">Artisan Leather Tote</h3>
+            <span class="svc-price">$950</span>
+          </div>
+          <p>Hand-stitched leather tote made from premium African hide with brass hardware.</p>
+        </div>
+      </article>
+
+      <article class="svc-product-card reveal">
+        <div class="svc-product-art" style="background-image: linear-gradient(to top, rgba(13,27,42,0.72) 0%, transparent 55%), url('https://images.pexels.com/photos/34232728/pexels-photo-34232728.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500');"></div>
+        <div class="svc-product-body">
+          <div class="svc-product-meta">
+            <h3 class="svc-product-name">Ankara Elegance</h3>
+            <span class="svc-price">$2,850</span>
+          </div>
+          <p>Bold blue Ankara print in a modern silhouette with a fitted bodice.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- 
+       FOOTER
+        -->
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-sway">Sway</span>
+          <span class="logo-luxury" style="color:rgba(255,255,255,0.22);">Luxury</span>
+        </a>
+        <p>Premium African-inspired fashion, made with care. Built for people who value bold design and lasting quality.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="shop.html#womens">Women's Wear</a></li>
+          <li><a href="shop.html#mens">Women's Wear</a></li>
+          <li><a href="shop.html#evening">Evening Wear</a></li>
+          <li><a href="shop.html#accessories">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="services.html">Custom Orders</a></li>
+          <li><a href="services.html">Styling Service</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Sway Luxury. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="#" class="social-link">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-link">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- 
+       SCRIPTS
+        -->
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    // ── Init ──
+    initNavScroll();
+    initRevealAnimations();
+    updateNavCounters();
+  </script>
+
+  <script>
+    (function(){
+      var btn=document.getElementById('hamburgerBtn');
+      var overlay=document.getElementById('mobileNavOverlay');
+      if(!btn||!overlay)return;
+      btn.addEventListener('click',function(){
+        var open=overlay.classList.toggle('open');
+        btn.classList.toggle('open',open);
+        document.body.classList.toggle('nav-open',open);
+      });
+      overlay.querySelectorAll('.mobile-nav-list a').forEach(function(a){
+        a.addEventListener('click',function(){
+          overlay.classList.remove('open');
+          btn.classList.remove('open');
+          document.body.classList.remove('nav-open');
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authenticating — Sway Luxury</title>
+  <script
+    defer
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_test_cmVsYXRlZC1sYW1iLTkxLmNsZXJrLmFjY291bnRzLmRldiQ"
+    src="https://related-lamb-91.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
+    type="text/javascript"
+  ></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d1b2a;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    .loader { text-align: center; }
+    .loader-ring {
+      width: 44px; height: 44px;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-top-color: #8b1a1a;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 18px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-text {
+      font-size: 0.68rem; letter-spacing: 0.45em;
+      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      font-weight: 300;
+    }
+  </style>
+</head>
+<body>
+  <div class="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Authenticating…</div>
+  </div>
+
+  <script>
+    function redirectByRole() {
+      var user = window.Clerk.user;
+      if (!user) { window.location.replace('index.html?signin=1'); return; }
+      var isAdmin = user.publicMetadata && user.publicMetadata.role === 'admin';
+      window.location.replace(isAdmin ? 'admin-dashboard.html' : 'client-dashboard.html');
+    }
+
+    async function waitForUser(timeoutMs) {
+      var deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        if (window.Clerk.user) return window.Clerk.user;
+        await new Promise(function (resolve) { setTimeout(resolve, 150); });
+      }
+      return window.Clerk.user || null;
+    }
+
+    window.addEventListener('load', async function () {
+      try {
+        await window.Clerk.load();
+
+        /* Second leg: Clerk has already set the session, just redirect */
+        if (new URLSearchParams(window.location.search).get('complete') === '1') {
+          await waitForUser(5000);
+          redirectByRole();
+          return;
+        }
+
+        /* First leg: process the OAuth token Clerk sent back */
+        await window.Clerk.handleRedirectCallback({
+          redirectUrlComplete: 'sso-callback.html?complete=1',
+        });
+
+        /* If Clerk didn't auto-navigate via redirectUrlComplete, do it ourselves */
+        await waitForUser(5000);
+        redirectByRole();
+
+      } catch (err) {
+        console.error('[sso-callback] Error:', err);
+        window.location.replace('index.html?signin=1');
+      }
+    });
+  </script>
+</body>
+</html>

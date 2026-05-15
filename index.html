@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sway Luxury</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet" />
+  <script
+    defer
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_test_cmVsYXRlZC1sYW1iLTkxLmNsZXJrLmFjY291bnRzLmRldiQ"
+    src="https://related-lamb-91.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
+    type="text/javascript"
+  ></script>
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+
+  <!-- ═══ TOAST NOTIFICATION ═══ -->
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toastIcon">✉️</span>
+    <div class="toast-body">
+      <div class="toast-title-text" id="toastTitle">Subscribed!</div>
+      <div class="toast-msg" id="toastMsg">You're on the list.</div>
+    </div>
+    <button class="toast-close" onclick="hideToast()">✕</button>
+  </div>
+
+  <!-- ═══ CLIENT LOGIN / SIGNUP MODAL ═══ -->
+  <div class="modal-overlay" id="clientModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('clientModal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="modal-logo"><span class="logo-sway">Sway</span><span class="logo-luxury">Luxury</span></div>
+
+      <!-- ── SIGN IN VIEW ── -->
+      <div class="modal-view active" id="signInView">
+        <h2 class="modal-title">Welcome Back</h2>
+        <p class="modal-subtitle">Sign in to your account</p>
+
+        <!-- Google Sign-In -->
+        <button class="google-signin-btn" type="button" onclick="handleGoogleSignIn()">
+          <svg viewBox="0 0 24 24">
+            <path class="g-blue" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.51h5.92a5.07 5.07 0 01-2.12 3.3v2.7h3.42c2-1.84 3.14-4.55 3.14-7.76z"/>
+            <path class="g-green" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.42-2.7c-.95.64-2.17 1.02-3.86 1.02-2.97 0-5.5-2-6.4-4.7H2.18v2.95C3.99 20.53 7.7 23 12 23z"/>
+            <path class="g-yellow" d="M5.6 14.36c-.34-.98-.54-2.02-.54-3.1s.2-2.12.54-3.1V5.3H2.18C1.43 6.98 1 8.96 1 12s.43 5.02 1.18 6.7l3.42-2.95z"/>
+            <path class="g-red" d="M12 4.75c1.64 0 3.1.56 4.25 1.66l3.18-3.18C17.46 1.72 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.3l3.42 2.95c.9-2.7 3.43-4.7 6.4-4.7z"/>
+          </svg>
+          Sign in with Google
+        </button>
+
+        <div class="modal-divider"><span>OR</span></div>
+
+        <form class="modal-form" onsubmit="handleClientLogin(event)">
+          <div><label class="modal-label" for="clientEmail">Email Address</label><input class="modal-input" type="email" id="clientEmail" placeholder="youremail@gmail.com" required /></div>
+          <div><label class="modal-label" for="clientPassword">Password</label><input class="modal-input" type="password" id="clientPassword" placeholder="••••••••" required /></div>
+          <div class="modal-options"><label class="modal-checkbox"><input type="checkbox" /> <span>Remember me</span></label><a href="#" class="modal-forgot">Forgot Password?</a></div>
+          <button type="submit" class="modal-submit" id="clientSubmitBtn">Sign In</button>
+        </form>
+        <p class="modal-error" id="signInError"></p>
+        <div class="modal-footer">Don't have an account? <a href="#" onclick="switchToSignUp(event)">Create one</a></div>
+      </div>
+
+      <!-- ── SIGN UP VIEW ── -->
+      <div class="modal-view" id="signUpView">
+        <h2 class="modal-title">Create Account</h2>
+        <p class="modal-subtitle">Join the Sway Luxury community</p>
+
+        <button class="google-signin-btn" type="button" onclick="handleGoogleSignIn()">
+          <svg viewBox="0 0 24 24">
+            <path class="g-blue" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.51h5.92a5.07 5.07 0 01-2.12 3.3v2.7h3.42c2-1.84 3.14-4.55 3.14-7.76z"/>
+            <path class="g-green" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.42-2.7c-.95.64-2.17 1.02-3.86 1.02-2.97 0-5.5-2-6.4-4.7H2.18v2.95C3.99 20.53 7.7 23 12 23z"/>
+            <path class="g-yellow" d="M5.6 14.36c-.34-.98-.54-2.02-.54-3.1s.2-2.12.54-3.1V5.3H2.18C1.43 6.98 1 8.96 1 12s.43 5.02 1.18 6.7l3.42-2.95z"/>
+            <path class="g-red" d="M12 4.75c1.64 0 3.1.56 4.25 1.66l3.18-3.18C17.46 1.72 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.3l3.42 2.95c.9-2.7 3.43-4.7 6.4-4.7z"/>
+          </svg>
+          Sign up with Google
+        </button>
+
+        <div class="modal-divider"><span>OR</span></div>
+
+        <form class="modal-form" onsubmit="handleClientSignUp(event)">
+          <div class="modal-name-row">
+            <div><label class="modal-label" for="signupFirst">First Name</label><input class="modal-input" type="text" id="signupFirst" placeholder="Firstname" required /></div>
+            <div><label class="modal-label" for="signupLast">Last Name</label><input class="modal-input" type="text" id="signupLast" placeholder="Lastname" required /></div>
+          </div>
+          <div><label class="modal-label" for="signupEmail">Email Address</label><input class="modal-input" type="email" id="signupEmail" placeholder="youremail@gmail.com" required /></div>
+          <div><label class="modal-label" for="signupPhone">Phone Number (Optional)</label><input class="modal-input" type="tel" id="signupPhone" placeholder="+234 800 000 0000" /></div>
+          <div><label class="modal-label" for="signupPassword">Password</label><input class="modal-input" type="password" id="signupPassword" placeholder="Min. 8 characters" required minlength="8" /><div class="modal-password-hint">Use at least 8 characters with a mix of letters and numbers</div></div>
+          <div><label class="modal-label" for="signupConfirm">Confirm Password</label><input class="modal-input" type="password" id="signupConfirm" placeholder="Re-enter password" required /></div>
+          <div class="modal-terms">
+            <input type="checkbox" id="signupTerms" required />
+            <label for="signupTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+          </div>
+          <button type="submit" class="modal-submit" id="signupSubmitBtn">Create Account</button>
+        </form>
+        <p class="modal-error" id="signUpError"></p>
+        <div class="modal-footer">Already have an account? <a href="#" onclick="switchToSignIn(event)">Sign in</a></div>
+      </div>
+
+      <!-- ── EMAIL VERIFICATION VIEW ── -->
+      <div class="modal-view" id="verifyView">
+        <h2 class="modal-title">Verify Email</h2>
+        <p class="modal-subtitle">Enter the 6-digit code we sent to your email address.</p>
+        <form class="modal-form" onsubmit="handleVerifyEmail(event)">
+          <div><label class="modal-label" for="verifyCode">Verification Code</label><input class="modal-input" type="text" id="verifyCode" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code" required /></div>
+          <button type="submit" class="modal-submit" id="verifyBtn">Verify Email</button>
+        </form>
+        <p class="modal-error" id="verifyError"></p>
+        <div class="modal-footer"><a href="#" onclick="switchToSignUp(event)">← Back</a></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ NAV ═══ -->
+  <nav id="mainNav">
+    <a href="index.html" class="logo"><span class="logo-sway">Sway</span><span class="logo-luxury">Luxury</span></a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="nav-icons">
+        <a id="navAccountBtn" class="nav-icon-btn" data-tip="Sign In" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+        <a href="wishlist.html" class="nav-icon-btn" data-tip="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span class="icon-badge" id="wishlistBadge">0</span></a>
+        <a href="cart.html" class="nav-icon-btn" data-tip="Cart"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg><span class="icon-badge" id="cartBadge">0</span></a>
+      </div>
+      <a href="shop.html" class="nav-cta">Shop Now</a>
+    </div>
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <ul class="mobile-nav-list">
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-actions">
+      <a href="shop.html" class="mobile-nav-cta">Shop Now</a>
+      <div class="mobile-nav-icons">
+        <a id="mobileAccountBtn" href="#" class="mobile-nav-icon-link" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+        <a href="wishlist.html" class="mobile-nav-icon-link" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+        <a href="cart.html" class="mobile-nav-icon-link" aria-label="Cart"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="grain"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Wear the<br><em>Spirit</em><br>of Luxury</h1>
+      <p class="hero-sub">Refined silhouettes crafted for those who carry culture and elegance wherever they go.</p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn-primary" style="text-decoration:none;">Explore Collection</a>
+        <a href="about.html" class="btn-ghost" style="text-decoration:none;">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-slide active"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+      <span class="hero-visual-label">Sway Luxury — House of Origin</span>
+      <div class="hero-dots" id="heroDots"></div>
+    </div>
+  </section>
+
+  <!-- ═══ MARQUEE ═══ -->
+  <div class="marquee-strip"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section class="about" id="about">
+    <div class="about-image reveal"><span class="about-image-tag">House · Est. 2010</span></div>
+    <div class="about-text">
+      <div class="section-label reveal">Our House</div>
+      <h2 class="section-title reveal reveal-delay-1">Where <em>craft</em><br>meets culture</h2>
+      <p class="reveal reveal-delay-2">Sway Luxury was born from a singular obsession — clothing that moves with the body, not against it. Each piece is conceived in our Lagos studio, where master tailors translate the fluidity of motion into wearable art.</p>
+      <p class="reveal reveal-delay-2">We source only the finest materials: Ethiopian cotton, Ghanaian kente silk, Moroccan wool. Every stitch is deliberate, every seam a statement. We do not follow trends; we define them.</p>
+      <div class="about-stat-row reveal reveal-delay-3">
+        <div class="stat"><div class="stat-num">14+</div><div class="stat-label">Years of craft</div></div>
+        <div class="stat"><div class="stat-num">62</div><div class="stat-label">Countries</div></div>
+        <div class="stat"><div class="stat-num">3K</div><div class="stat-label">Artisan hours / collection</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COLLECTIONS ═══ -->
+  <section class="collections" id="collections">
+    <div class="collections-header reveal">
+      <div><div class="section-label">House Collection</div><h2 class="section-title">The Collections</h2></div>
+      <a href="index.html" class="btn-primary" style="align-self:flex-end;text-decoration:none;">View All</a>
+    </div>
+    <div class="collections-grid">
+      <a href="index.html" class="col-card reveal"><div class="col-card-inner"><div class="col-card-bg bg1"></div><div class="col-card-overlay"></div><div class="col-card-content"><div class="col-tag">Signature Line</div><div class="col-name">Onyx<br>Dusk</div></div><div class="col-arrow"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></a>
+      <a href="index.html" class="col-card reveal reveal-delay-1"><div class="col-card-inner"><div class="col-card-bg bg2"></div><div class="col-card-overlay"></div><div class="col-card-content"><div class="col-tag">Crimson Edit</div><div class="col-name">Crimson<br>Rite</div></div><div class="col-arrow"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></a>
+      <a href="index.html" class="col-card reveal reveal-delay-2"><div class="col-card-inner"><div class="col-card-bg bg3"></div><div class="col-card-overlay"></div><div class="col-card-content"><div class="col-tag">Capsule</div><div class="col-name">Ash &<br>Silk</div></div><div class="col-arrow"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></a>
+    </div>
+  </section>
+
+  <!-- ═══ FEATURES ═══ -->
+  <section class="features" id="features">
+    <div class="features-grid">
+      <div class="feat reveal"><div class="feat-icon"><svg viewBox="0 0 36 36"><path d="M18 3L3 10l15 7 15-7L18 3zM3 18l15 7 15-7M3 26l15 7 15-7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="feat-title">Artisan Heritage</div><p class="feat-desc">Every Sway piece is touched by hands trained in the finest Pan-African craft tradition. Heritage rooted in Africa, refined for the world.</p></div>
+      <div class="feat reveal reveal-delay-1"><div class="feat-icon"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14"/><path d="M18 8v10l6 4" stroke-linecap="round"/></svg></div><div class="feat-title">Timeless Design</div><p class="feat-desc">We design for permanence, not seasons. Our silhouettes transcend trends, becoming wardrobe cornerstones for decades.</p></div>
+      <div class="feat reveal reveal-delay-2"><div class="feat-icon"><svg viewBox="0 0 36 36"><path d="M18 3C10 3 4 9 4 17c0 10 14 16 14 16s14-6 14-16c0-8-6-14-14-14z"/><circle cx="18" cy="17" r="4"/></svg></div><div class="feat-title">Global Concierge</div><p class="feat-desc">Dedicated styling concierge available in 14 cities. Bespoke alterations, private showrooms, and white-glove delivery worldwide.</p></div>
+    </div>
+  </section>
+
+  <!-- ═══ TESTIMONIALS ═══ -->
+  <section class="testimonials">
+    <div class="test-header"><div class="section-label">Voices</div><h2 class="section-title">What They <em>Say</em></h2></div>
+    <div class="testimonials-grid">
+      <div class="test-card reveal"><img class="test-avatar" src="https://images.pexels.com/photos/7779233/pexels-photo-7779233.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=120&h=120&crop=faces&facepad=3" alt="Amara O." /><div class="test-quote">"</div><div class="test-stars">★★★★★</div><p class="test-text">The coat is the most exquisite piece I have ever owned. It arrives and suddenly everything else in my wardrobe feels ordinary.</p><div class="test-author">Amara O. — Lagos</div></div>
+      <div class="test-card reveal reveal-delay-1"><img class="test-avatar" src="https://images.pexels.com/photos/14577494/pexels-photo-14577494.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=120&h=120&crop=faces&facepad=3" alt="Isabelle M." /><div class="test-quote">"</div><div class="test-stars">★★★★★</div><p class="test-text">Sway understands something other brands have forgotten — true luxury is about how you feel, not how much you spend.</p><div class="test-author">Isabelle M. — Accra</div></div>
+      <div class="test-card reveal reveal-delay-2"><img class="test-avatar" src="https://images.pexels.com/photos/16237651/pexels-photo-16237651.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=120&h=120&crop=faces&facepad=3" alt="Yemi A." /><div class="test-quote">"</div><div class="test-stars">★★★★★</div><p class="test-text">Three years later, the jacket is still the first thing I reach for. Craftsmanship that only improves with time.</p><div class="test-author">Yemi A. — London</div></div>
+    </div>
+  </section>
+
+  <!-- ═══ NEWSLETTER ═══ -->
+  <section class="newsletter" id="newsletter">
+    <div class="section-label">Stay in the know</div>
+    <h2 class="section-title">Join the Inner<br><em>Circle</em></h2>
+    <p class="nl-sub">First access to collections, private events, and editorials.</p>
+    <form class="nl-form" id="newsletterForm" onsubmit="handleNewsletterSubmit(event)">
+      <input class="nl-input" type="email" id="nlEmail" placeholder="Your email address" required />
+      <button type="submit" class="nl-btn" id="nlBtn">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><a href="index.html" class="logo"><span class="logo-sway">Sway</span><span class="logo-luxury" style="color:rgba(255,255,255,0.2);">Luxury</span></a><p>Fashion as identity. Clothing as heritage. Crafted for those who carry the world with them.</p></div>
+      <div class="footer-col"><h4>Collections</h4><ul><li><a href="shop.html#womens">Women's Wear</a></li><li><a href="shop.html#mens">Men's Wear</a></li><li><a href="shop.html#evening">Evening Wear</a></li><li><a href=".html">Accessories</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Press</a></li></ul></div>
+      <div class="footer-col"><h4>Help</h4><ul><li><a href="services.html">Custom Orders</a></li><li><a href="services.html">Styling Service</a></li><li><a href="faq.html">FAQ</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Sway Luxury. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="#" class="social-link"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" class="social-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.76 1.24-5.25 1.24-5.25s-.32-.63-.32-1.56c0-1.47.85-2.56 1.91-2.56.9 0 1.34.68 1.34 1.49 0 .91-.58 2.27-.88 3.53-.25 1.05.52 1.91 1.55 1.91 1.86 0 3.29-1.96 3.29-4.79 0-2.5-1.8-4.25-4.37-4.25-2.98 0-4.73 2.24-4.73 4.55 0 .9.35 1.87.78 2.39.09.1.1.19.07.3-.08.33-.25 1.05-.29 1.2-.05.19-.16.23-.37.14-1.39-.65-2.26-2.68-2.26-4.32 0-3.51 2.55-6.74 7.36-6.74 3.86 0 6.86 2.75 6.86 6.43 0 3.83-2.41 6.91-5.76 6.91-1.13 0-2.19-.59-2.55-1.28l-.69 2.59c-.25.96-.93 2.16-1.39 2.89.05.01.09.02.14.02z"/></svg></a>
+        <a href="#" class="social-link"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    (function(){
+      var btn=document.getElementById('hamburgerBtn');
+      var overlay=document.getElementById('mobileNavOverlay');
+      if(!btn||!overlay)return;
+      btn.addEventListener('click',function(){
+        var open=overlay.classList.toggle('open');
+        btn.classList.toggle('open',open);
+        document.body.classList.toggle('nav-open',open);
+      });
+      overlay.querySelectorAll('.mobile-nav-list a').forEach(function(a){
+        a.addEventListener('click',function(){
+          overlay.classList.remove('open');
+          btn.classList.remove('open');
+          document.body.classList.remove('nav-open');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

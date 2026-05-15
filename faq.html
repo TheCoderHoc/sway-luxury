@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ | Sway Luxury</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet" />
+  <script
+    defer
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_test_cmVsYXRlZC1sYW1iLTkxLmNsZXJrLmFjY291bnRzLmRldiQ"
+    src="https://related-lamb-91.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
+    type="text/javascript"
+  ></script>
+  <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav>
+    <a href="index.html" class="logo"><span class="logo-sway">Sway</span><span class="logo-luxury">Luxury</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#collections">Collections</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a class="active" href="faq.html">FAQ</a></li>
+      <li><a href="legal.html">Legal</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:16px;"><div class="nav-icons"><a id="navAccountBtn" class="nav-icon-btn" data-tip="Sign In" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a></div><a href="index.html#collections" class="nav-cta">Shop Now</a></div>
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html#collections">Collections</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="faq.html" class="active">FAQ</a></li>
+      <li><a href="legal.html">Legal</a></li>
+    </ul>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-actions">
+      <a href="shop.html" class="mobile-nav-cta">Shop Now</a>
+      <div class="mobile-nav-icons">
+        <a id="mobileAccountBtn" href="#" class="mobile-nav-icon-link" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400&auto=format&fit=crop&q=80'), radial-gradient(ellipse at 72% 34%, rgba(139,26,26,0.2) 0%, transparent 52%), linear-gradient(135deg, #0d1b2a 0%, #1a2e45 52%, #0d1b2a 100%); background-blend-mode: overlay, normal, normal; background-size: cover, auto, auto; background-position: center top, center, center;">
+    <div class="hero-inner reveal">
+      <div class="eyebrow">Client Care</div>
+      <h1 class="page-title">Questions,<br><em>Answered</em></h1>
+      <p class="page-sub">Everything clients ask before commissioning, ordering, altering, and caring for Sway Luxury pieces.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="intro-row">
+      <div class="reveal">
+        <div class="section-label">Essentials</div>
+        <h2 class="section-title">Before you<br><em>order</em></h2>
+        <p class="body-copy">Use these answers to plan sizing, delivery, services, and aftercare before placing an order or requesting a private commission.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-category reveal">
+          <h3 class="faq-category-title">Orders</h3>
+          <article class="faq-item">
+            <button class="faq-question" type="button" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">How do I choose the right size?</button>
+            <div class="faq-panel open" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+              <div class="faq-panel-inner"><p class="faq-answer">Each garment page includes a measurement guide. For tailoring-led pieces, save your measurements in the client dashboard or contact concierge before ordering so the atelier can recommend the closest fit.</p></div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">Can I change or cancel an order?</button>
+            <div class="faq-panel" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+              <div class="faq-panel-inner"><p class="faq-answer">Contact us as soon as possible. Ready-to-wear orders can usually be changed before fulfillment begins. Bespoke, altered, or personalized orders may not be cancellable after fabric sourcing, cutting, or production approval.</p></div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">Are prices inclusive of taxes and duties?</button>
+            <div class="faq-panel" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+              <div class="faq-panel-inner"><p class="faq-answer">Product prices exclude import duties, customs fees, and destination taxes unless checkout states otherwise. International clients may be contacted by the courier or customs authority to settle local charges before delivery.</p></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="faq-category reveal reveal-delay-1">
+          <h3 class="faq-category-title">Delivery</h3>
+          <article class="faq-item">
+            <button class="faq-question" type="button" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">Do you ship internationally?</button>
+            <div class="faq-panel" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
+              <div class="faq-panel-inner"><p class="faq-answer">Yes. Sway Luxury ships worldwide with tracked courier delivery. Delivery speed depends on destination, customs clearance, and whether the order is ready-to-wear, pre-order, or bespoke.</p></div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">How do I track my order?</button>
+            <div class="faq-panel" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
+              <div class="faq-panel-inner"><p class="faq-answer">When your order dispatches, we send tracking by email. Signed-in clients can also view order status from the client dashboard, including fulfillment, shipment, and delivery milestones.</p></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="faq-category reveal reveal-delay-2">
+          <h3 class="faq-category-title">Services</h3>
+          <article class="faq-item">
+            <button class="faq-question" type="button" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">Can I request a bespoke piece?</button>
+            <div class="faq-panel" id="faq-a-6" role="region" aria-labelledby="faq-q-6">
+              <div class="faq-panel-inner"><p class="faq-answer">Yes. Bespoke requests begin with a private consultation. The studio confirms silhouette, fabric, fittings, production timeline, and deposit requirements before accepting the commission.</p></div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">Do you offer alterations?</button>
+            <div class="faq-panel" id="faq-a-7" role="region" aria-labelledby="faq-q-7">
+              <div class="faq-panel-inner"><p class="faq-answer">Selected Sway Luxury garments may be eligible for studio alterations. Alteration eligibility depends on fabric, construction, stock status, and the requested adjustment.</p></div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">Can I book a styling appointment?</button>
+            <div class="faq-panel" id="faq-a-8" role="region" aria-labelledby="faq-q-8">
+              <div class="faq-panel-inner"><p class="faq-answer">Yes. Styling appointments can be requested through the services page or concierge contact form. For event dressing, include the date, location, dress code, preferred silhouettes, and any existing pieces you plan to wear.</p></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="faq-category reveal">
+          <h3 class="faq-category-title">Returns and Care</h3>
+          <article class="faq-item">
+            <button class="faq-question" type="button" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">What is the return policy?</button>
+            <div class="faq-panel" id="faq-a-9" role="region" aria-labelledby="faq-q-9">
+              <div class="faq-panel-inner"><p class="faq-answer">Eligible ready-to-wear items may be returned unused, unworn, undamaged, and with original tags within the stated return window. Bespoke, altered, monogrammed, and personalized pieces are final sale unless faulty.</p></div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" type="button" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">How should I care for Sway garments?</button>
+            <div class="faq-panel" id="faq-a-10" role="region" aria-labelledby="faq-q-10">
+              <div class="faq-panel-inner"><p class="faq-answer">Care instructions are supplied with each piece. Most silk, cashmere, embellished garments, and structured tailoring should be handled by a specialist cleaner familiar with fine garments.</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-sway">Sway</span><span class="logo-luxury">Luxury</span></a>
+        <p>Fashion as identity. Clothing as heritage. Crafted for those who carry the world with them.</p>
+      </div>
+      <div class="footer-col"><h4>Shop</h4><ul><li><a href="index.html#collections">Collections</a></li><li><a href="services.html">Bespoke</a></li><li><a href="client-dashboard.html">Orders</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="services.html">Concierge</a></li><li><a href="legal.html">Terms</a></li></ul></div>
+      <div class="footer-col"><h4>Access</h4><ul><li><a href="client-dashboard.html">Client Dashboard</a></li><li><a href="admin-dashboard.html">Admin Dashboard</a></li><li><a href="index.html#newsletter">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>Copyright 2026 Sway Luxury. All rights reserved.</span><span>Lagos / Accra / London</span></div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="pages.js"></script>
+  <script>
+    (function(){
+      var questions = document.querySelectorAll('.faq-question');
+      questions.forEach(function(question){
+        question.addEventListener('click', function(){
+          var panel = document.getElementById(question.getAttribute('aria-controls'));
+          var isOpen = question.getAttribute('aria-expanded') === 'true';
+          question.setAttribute('aria-expanded', String(!isOpen));
+          if (panel) panel.classList.toggle('open', !isOpen);
+        });
+      });
+    })();
+
+    (function(){
+      var btn=document.getElementById('hamburgerBtn');
+      var overlay=document.getElementById('mobileNavOverlay');
+      if(!btn||!overlay)return;
+      btn.addEventListener('click',function(){
+        var open=overlay.classList.toggle('open');
+        btn.classList.toggle('open',open);
+        document.body.classList.toggle('nav-open',open);
+      });
+      overlay.querySelectorAll('.mobile-nav-list a').forEach(function(a){
+        a.addEventListener('click',function(){
+          overlay.classList.remove('open');
+          btn.classList.remove('open');
+          document.body.classList.remove('nav-open');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Sway Luxury</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet" />
+  <script
+    defer
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_test_cmVsYXRlZC1sYW1iLTkxLmNsZXJrLmFjY291bnRzLmRldiQ"
+    src="https://related-lamb-91.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
+    type="text/javascript"
+  ></script>
+  <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body style="visibility:hidden">
+  <script>
+    async function waitForDashboardUser(timeoutMs) {
+      var deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        if (window.Clerk && window.Clerk.user) return window.Clerk.user;
+        await new Promise(function (resolve) { setTimeout(resolve, 150); });
+      }
+      return window.Clerk && window.Clerk.user ? window.Clerk.user : null;
+    }
+
+    window.addEventListener('load', async function () {
+      if (!window.Clerk) { window.location.replace('index.html?signin=1'); return; }
+      await window.Clerk.load();
+      var user = await waitForDashboardUser(5000);
+      if (!user) { window.location.replace('index.html?signin=1'); return; }
+      if (!user.publicMetadata || user.publicMetadata.role !== 'admin') {
+        window.location.replace('client-dashboard.html'); return;
+      }
+      document.body.style.visibility = '';
+      var nameEl = document.getElementById('sidebarName');
+      if (nameEl) nameEl.textContent = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.emailAddresses[0].emailAddress;
+    });
+  </script>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav>
+    <a href="index.html" class="logo"><span class="logo-sway">Sway</span><span class="logo-luxury">Luxury</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#collections">Collections</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a class="active" href="admin-dashboard.html">Admin</a></li>
+      <li><a href="legal.html">Legal</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:16px;"><div class="nav-icons"><a id="navAccountBtn" class="nav-icon-btn" data-tip="Admin Panel" href="admin-dashboard.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a></div><a href="index.html#collections" class="nav-cta">Shop Now</a></div>
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html#collections">Collections</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="admin-dashboard.html" class="active">Admin</a></li>
+      <li><a href="legal.html">Legal</a></li>
+    </ul>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-actions">
+      <a href="shop.html" class="mobile-nav-cta">Shop Now</a>
+      <div class="mobile-nav-icons">
+        <a id="mobileAccountBtn" href="admin-dashboard.html" class="mobile-nav-icon-link" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <main class="dashboard-shell">
+    <aside class="sidebar">
+      <div style="margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:14px;">
+        <div style="width:48px;height:48px;border-radius:50%;background:#8b1a1a;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid rgba(139,26,26,0.5);">
+          <span style="font-size:1rem;font-weight:400;color:#fff;letter-spacing:0.05em;" id="sidebarInitials">A</span>
+        </div>
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--white);line-height:1.2;" id="sidebarName">Studio Admin</div>
+          <div style="font-size:0.52rem;letter-spacing:0.45em;color:var(--crimson-accent);text-transform:uppercase;font-weight:300;margin-top:4px;">Head of Ops</div>
+        </div>
+      </div>
+      <div class="sidebar-title">Admin Suite</div>
+      <a class="side-link active" href="#">Overview</a>
+      <a class="side-link" href="#">Inventory</a>
+      <a class="side-link" href="#">Orders</a>
+      <a class="side-link" href="#">Clients</a>
+      <a class="side-link" href="#">Content</a>
+      <a class="sidebar-logout" href="#" onclick="handleSignOut()" style="display:block;margin-top:40px;padding:14px 18px;font-size:0.9rem;letter-spacing:0.15em;color:rgba(255,255,255,0.35);text-decoration:none;font-weight:300;transition:color 0.3s;">← Sign Out</a>
+    </aside>
+
+    <section class="dashboard-main">
+      <div class="dash-header reveal">
+        <div>
+          <div class="section-label">Operations</div>
+          <h1 class="dash-title">Studio<br><em>Control</em></h1>
+        </div>
+        <a href="services.html" class="btn-primary">Review Queue</a>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric reveal"><strong>$42K</strong><span>Revenue this week</span></div>
+        <div class="metric reveal reveal-delay-1"><strong>27</strong><span>Open orders</span></div>
+        <div class="metric reveal reveal-delay-2"><strong>9</strong><span>Low stock alerts</span></div>
+        <div class="metric reveal"><strong>14</strong><span>Concierge requests</span></div>
+      </div>
+
+      <div class="table-block reveal">
+        <h2 class="table-title">Fulfillment Queue</h2>
+        <div class="order-row"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=60&h=60&auto=format&fit=crop&q=80" style="width:40px;height:48px;object-fit:cover;flex-shrink:0;" alt="" /><span>SW-26034</span><span>Amara O.</span><span>Rouge Dress</span><span class="status">Approve Fit</span></div>
+        <div class="order-row"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=60&h=60&auto=format&fit=crop&q=80" style="width:40px;height:48px;object-fit:cover;flex-shrink:0;" alt="" /><span>SW-26031</span><span>Isabelle M.</span><span>Onyx Dusk Coat</span><span class="status">Pack</span></div>
+        <div class="order-row"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=60&h=60&auto=format&fit=crop&q=80" style="width:40px;height:48px;object-fit:cover;flex-shrink:0;" alt="" /><span>SW-26029</span><span>Yemi A.</span><span>Bespoke Suiting</span><span class="status">Deposit Paid</span></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:36px;">
+        <article class="panel reveal">
+          <div class="panel-label">Inventory</div>
+          <h3 class="panel-title">Critical pieces</h3>
+          <p>Onyx Dusk Coat in size M, Silk Blouse in ivory, and Ash Jacket in charcoal are below reorder threshold.</p>
+        </article>
+        <article class="panel dark reveal reveal-delay-1">
+          <div class="panel-label">Client Care</div>
+          <h3 class="panel-title">Concierge notes</h3>
+          <p>Three VIP clients are awaiting styling recommendations for late-May events. Assign stylist coverage before close of day.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="pages.js"></script>
+  <script>
+    (function(){
+      var btn=document.getElementById('hamburgerBtn');
+      var overlay=document.getElementById('mobileNavOverlay');
+      if(!btn||!overlay)return;
+      btn.addEventListener('click',function(){
+        var open=overlay.classList.toggle('open');
+        btn.classList.toggle('open',open);
+        document.body.classList.toggle('nav-open',open);
+      });
+      overlay.querySelectorAll('.mobile-nav-list a').forEach(function(a){
+        a.addEventListener('click',function(){
+          overlay.classList.remove('open');
+          btn.classList.remove('open');
+          document.body.classList.remove('nav-open');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
